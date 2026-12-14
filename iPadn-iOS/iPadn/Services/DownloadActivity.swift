@@ -46,7 +46,7 @@ final class DownloadActivity {
     }
 
     func attach(_ manager: DownloadManager, enabled: Bool) {
-        guard #available(iOS 16.2, *), !LocalResources.isPreview else { return }
+        guard #available(iOS 16.2, *), AppUpdateService.supportsLiveActivities, !LocalResources.isPreview else { return }
         self.enabled = enabled
         if self.manager !== manager {
             self.manager = manager

@@ -436,7 +436,7 @@ final class DownloadManager: NSObject, ObservableObject {
         #endif
         autoInstall = settings.autoInstall
         silentInstall = settings.autoInstall && settings.usesNativeInstallation
-        downloadLiveActivityEnabled = settings.downloadLiveActivity
+        downloadLiveActivityEnabled = settings.downloadLiveActivity && AppUpdateService.supportsLiveActivities
         if !autoInstall {
             pendingAutoInstalls.removeAll()
             pendingExternalAutoInstalls.removeAll()
@@ -456,7 +456,7 @@ final class DownloadManager: NSObject, ObservableObject {
         applyNetworkRule()
         updateBackgroundTask()
         schedule()
-        DownloadActivity.shared.attach(self, enabled: settings.downloadLiveActivity)
+        DownloadActivity.shared.attach(self, enabled: downloadLiveActivityEnabled)
         updateInstallKeepAlive()
     }
 

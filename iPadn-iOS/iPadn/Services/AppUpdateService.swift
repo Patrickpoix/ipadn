@@ -88,6 +88,12 @@ enum AppUpdateService {
         return .lite
     }
 
+    /// Lite has no widget extension; LiveContainer cannot register guest extensions.
+    static var supportsLiveActivities: Bool {
+        guard #available(iOS 16.2, *) else { return false }
+        return installedVariant == .standard && !InstallLog.insideLiveContainer
+    }
+
     /// Preferred default variant for `release` based on the running installation.
     static func defaultVariant(for release: AppRelease, preferred: AppRelease.Variant = installedVariant) -> AppRelease.Variant {
         switch preferred {

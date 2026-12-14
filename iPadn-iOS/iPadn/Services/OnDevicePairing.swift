@@ -306,7 +306,7 @@ final class OnDevicePairing: ObservableObject {
     }
 
     private func startActivity() {
-        guard #available(iOS 16.2, *), ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        guard #available(iOS 16.2, *), AppUpdateService.supportsLiveActivities, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         activityGeneration += 1
         stateGeneration += 1
         let stale = Activity<PairingActivityAttributes>.activities

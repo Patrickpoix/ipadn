@@ -90,8 +90,10 @@ struct SettingsView: View {
                     }
                 }
                 .accessibilityIdentifier("settings.auto-install")
-                Toggle("实时活动显示下载进度", isOn: $store.settings.downloadLiveActivity)
-                    .accessibilityIdentifier("settings.download-activity")
+                if AppUpdateService.supportsLiveActivities {
+                    Toggle("实时活动显示下载进度", isOn: $store.settings.downloadLiveActivity)
+                        .accessibilityIdentifier("settings.download-activity")
+                }
                 Toggle("搜索时优先显示已下架应用", isOn: $store.settings.prioritizeDelistedSearchResults)
                     .accessibilityIdentifier("settings.prioritize-delisted-search")
                 Toggle("兼容下载模式", isOn: $store.settings.compatibleDownloadMode)
