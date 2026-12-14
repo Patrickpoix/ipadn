@@ -9,7 +9,7 @@
 - PASS: `git diff --check`; Swift 6.4.3 `swiftc -frontend -parse` on all five changed Swift files.
 - Initial project verifier failed because generated SAPRuntime resources were absent; ran upstream `scripts/assemble_runtime.py` (9 local resources validated) then `scripts/verify_project.py`: PASS, 108 Swift files, project graph, referenced resources, versions, localization and bundled-resource checks.
 - Baseline only: official v2.3.5 Lite release downloaded from upstream; release digest matched, `scripts/verify_ipa.py --lite --min-sdk 26.0 --require-high-refresh` passed, including native installer and Mac PKG bridge. This is NOT a build of the changes.
-- NOT RUN: complete Swift typecheck/link, Xcode/XCTest/simulator, device launch or account authorization for the changed build. No Actions runs requested or enabled. No unrelated regression suite.
+- Attempted local `xtool dev build --ipa -c release`: exit 1, `Could not find Package.swift in this directory` (public tag omits the local build configuration). NOT RUN: complete Swift typecheck/link, Xcode/XCTest/simulator, device launch or account authorization for the changed build. No Actions runs requested or enabled. No unrelated regression suite.
 
 ## Remaining work and boundaries
 - Public tag excludes the local `Package.swift`, `xtool.yml`, and post-build scripts referenced in BUILDING.md. Official full-feature build uses Xcode, Rust native installer and Go/CMake Mac PKG bridge. Reconstruct a supported local build path and validate feature parity before producing a custom IPA; do not replace the custom build with an official binary or publish an unverified artifact.
